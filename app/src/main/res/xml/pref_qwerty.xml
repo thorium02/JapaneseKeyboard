@@ -111,6 +111,12 @@
             app:summary="@string/qwerty_romaji_english_visibility_summary" />
 
         <SwitchPreferenceCompat
+            android:key="qwerty_clear_shift_on_romaji_english_switch_preference"
+            android:title="@string/qwerty_clear_shift_on_switch_title"
+            app:defaultValue="false"
+            app:summary="@string/qwerty_clear_shift_on_switch_summary" />
+
+        <SwitchPreferenceCompat
             android:key="qwerty_switch_number_key_without_number_preference"
             android:title="@string/qwerty_switch_number_key_without_number_preference_title"
             app:defaultValue="false"

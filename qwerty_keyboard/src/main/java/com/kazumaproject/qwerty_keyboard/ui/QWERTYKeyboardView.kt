@@ -3670,6 +3670,11 @@ class QWERTYKeyboardView @JvmOverloads constructor(
         _capsLockState.update { it.copy(capsLockOn = true, shiftOn = false) }
     }
 
+    /** Clears Shift / Caps Lock state and notifies the listener. */
+    fun clearShiftCapsState() {
+        clearShiftCaps(notifyListener = true)
+    }
+
     private fun clearShiftCaps(notifyListener: Boolean = false) {
         _capsLockState.value = CapsLockState()
         if (notifyListener) {

@@ -411,6 +411,9 @@ object AppPreference {
     private val QWERTY_SHOW_SWITCH_ROMAJI_ENGLISH =
         Pair("qwerty_show_switch_romaji_english_preference", true)
 
+    private val QWERTY_CLEAR_SHIFT_ON_ROMAJI_ENGLISH_SWITCH =
+        Pair("qwerty_clear_shift_on_romaji_english_switch_preference", false)
+
     private val QWERTY_ENGLISH_DIRECT_INPUT_PREFERENCE =
         Pair("qwerty_english_direct_input_preference", false)
 
@@ -1697,6 +1700,15 @@ object AppPreference {
         )
         set(value) = preferences.edit {
             it.putBoolean(QWERTY_SHOW_SWITCH_ROMAJI_ENGLISH.first, value ?: true)
+        }
+
+    var qwerty_clear_shift_on_romaji_english_switch: Boolean
+        get() = preferences.getBoolean(
+            QWERTY_CLEAR_SHIFT_ON_ROMAJI_ENGLISH_SWITCH.first,
+            QWERTY_CLEAR_SHIFT_ON_ROMAJI_ENGLISH_SWITCH.second
+        )
+        set(value) = preferences.edit {
+            it.putBoolean(QWERTY_CLEAR_SHIFT_ON_ROMAJI_ENGLISH_SWITCH.first, value)
         }
 
     var qwerty_english_direct_input_preference: Boolean

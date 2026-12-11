@@ -115,6 +115,7 @@ data class ImePreferencesSnapshot(
     val qwertyShowCursorButtonsPreference: Boolean,
     val qwertyShowNumberButtonsPreference: Boolean,
     val qwertyShowSwitchRomajiEnglishPreference: Boolean,
+    val qwertyClearShiftOnRomajiEnglishSwitchPreference: Boolean,
     val qwertyEnglishDirectInputPreference: Boolean,
     val qwertyGlideInputPreference: Boolean,
     val qwertyRomajiGlideInputPreference: Boolean,
@@ -476,6 +477,8 @@ data class ImePreferencesSnapshot(
                     ?: false,
                 qwertyShowSwitchRomajiEnglishPreference =
                     appPreference.qwerty_show_switch_romaji_english_button ?: true,
+                qwertyClearShiftOnRomajiEnglishSwitchPreference =
+                    appPreference.qwerty_clear_shift_on_romaji_english_switch,
                 qwertyEnglishDirectInputPreference =
                     appPreference.qwerty_english_direct_input_preference,
                 qwertyGlideInputPreference = appPreference.qwerty_glide_input_preference,

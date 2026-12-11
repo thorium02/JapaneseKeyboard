@@ -2533,6 +2533,7 @@ class IMEService : InputMethodService(), LifecycleOwner, InputConnection,
     private var qwertyShowCursorButtonsPreference: Boolean? = false
     private var qwertyShowNumberButtonsPreference: Boolean? = false
     private var qwertyShowSwitchRomajiEnglishPreference: Boolean? = false
+    private var qwertyClearShiftOnRomajiEnglishSwitchPreference: Boolean = false
     private var qwertyEnglishDirectInputPreference: Boolean = false
     private var qwertyShowKutoutenButtonsPreference: Boolean? = false
     private var qwertyShowKeymapSymbolsPreference: Boolean? = false
@@ -5500,6 +5501,8 @@ class IMEService : InputMethodService(), LifecycleOwner, InputConnection,
         qwertyShowNumberButtonsPreference = preferences.qwertyShowNumberButtonsPreference
         qwertyShowSwitchRomajiEnglishPreference =
             preferences.qwertyShowSwitchRomajiEnglishPreference
+        qwertyClearShiftOnRomajiEnglishSwitchPreference =
+            preferences.qwertyClearShiftOnRomajiEnglishSwitchPreference
         qwertyEnglishDirectInputPreference = preferences.qwertyEnglishDirectInputPreference
         qwertyGlideInputPreference = preferences.qwertyGlideInputPreference
         qwertyRomajiGlideInputPreference = preferences.qwertyRomajiGlideInputPreference
@@ -8167,6 +8170,7 @@ class IMEService : InputMethodService(), LifecycleOwner, InputConnection,
         qwertyShowCursorButtonsPreference = null
         qwertyShowNumberButtonsPreference = null
         qwertyShowSwitchRomajiEnglishPreference = null
+        qwertyClearShiftOnRomajiEnglishSwitchPreference = false
         qwertyEnglishDirectInputPreference = false
         qwertyGlideInputPreference = false
         qwertyRomajiGlideInputPreference = false
@@ -28750,6 +28754,11 @@ class IMEService : InputMethodService(), LifecycleOwner, InputConnection,
                         }
 
                         QWERTYKey.QWERTYKeySwitchRomajiEnglish -> {
+                            if (qwertyClearShiftOnRomajiEnglishSwitchPreference) {
+                                softwareQwertyCapsLockOn = false
+                                softwareQwertyShiftPressed = false
+                                qwertyView.clearShiftCapsState()
+                            }
                             val romajiMode = currentQwertyRomajiModeForSession
                             setCurrentQwertyRomajiModeForSession(!romajiMode)
                             if (currentInputModeForSession == InputMode.ModeJapanese) {
