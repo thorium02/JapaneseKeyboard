@@ -28463,7 +28463,18 @@ class IMEService : InputMethodService(), LifecycleOwner, InputConnection,
     }
 
     private fun applyCurrentQwertyTheme(qwertyView: QWERTYKeyboardView) {
-        com.kazumaproject.markdownhelperkeyboard.keyboard_presentation.KeyboardVisualStyle.read(this@IMEService, keyboardSkinId).apply(qwertyView)
+        val style = com.kazumaproject.markdownhelperkeyboard.keyboard_presentation.KeyboardVisualStyle.read(this@IMEService, keyboardSkinId)
+        if (!currentQwertyRomajiModeForSession && appPreference.qwerty_english_custom_colors_enable) {
+            style.copy(
+                background = appPreference.qwerty_english_bg_color,
+                key = appPreference.qwerty_english_key_color,
+                special = appPreference.qwerty_english_special_key_color,
+                text = appPreference.qwerty_english_key_text_color,
+                specialText = appPreference.qwerty_english_special_key_text_color,
+            ).apply(qwertyView)
+        } else {
+            style.apply(qwertyView)
+        }
     }
 
     private fun configureQwertyView(
@@ -28768,6 +28779,7 @@ class IMEService : InputMethodService(), LifecycleOwner, InputConnection,
                                 setCurrentInputModeForSession(InputMode.ModeJapanese)
                                 setQwertyRomajiSwitchTextOnActiveSurface(true)
                             }
+                            applyCurrentQwertyTheme(qwertyView)
                             refreshBaselineInputBehaviorForCurrentKeyboard(
                                 "qwerty romaji english switch"
                             )

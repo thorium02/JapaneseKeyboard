@@ -869,6 +869,13 @@
     <string name="qwerty_romaji_english_visibility_summary">キーボード上にローマ字入力と英語入力を切り替えるキー（あa）を表示します</string>
     <string name="qwerty_clear_shift_on_switch_title">切り替え時にShiftを解除</string>
     <string name="qwerty_clear_shift_on_switch_summary">あaキーでローマ字入力と英語入力を切り替えたとき、Shift / Caps Lock の状態を解除します</string>
+    <string name="qwerty_english_custom_colors_title">英語入力時に色を変える</string>
+    <string name="qwerty_english_custom_colors_summary">英語入力のとき、キーボードの背景色・キー色・文字色を下の設定に切り替えます。背景画像を設定している場合は画像が優先されます</string>
+    <string name="qwerty_english_bg_color_title">英語入力時の背景色</string>
+    <string name="qwerty_english_key_color_title">英語入力時の通常キー色</string>
+    <string name="qwerty_english_special_key_color_title">英語入力時の特殊キー色</string>
+    <string name="qwerty_english_key_text_color_title">英語入力時のキー文字色</string>
+    <string name="qwerty_english_special_key_text_color_title">英語入力時の特殊キー文字色</string>
     <string name="qwerty_english_direct_input_preference_title">英語 QWERTY は常に直接入力</string>
     <string name="qwerty_english_direct_input_preference_summary">QWERTY でローマ字入力を使用していないとき、入力候補を表示せず、入力した文字を直接確定します。</string>
     <string name="qwerty_glide_input_preference_title">英語 QWERTY でグライド入力を使う β</string>

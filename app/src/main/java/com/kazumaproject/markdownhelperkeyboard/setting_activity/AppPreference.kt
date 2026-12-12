@@ -414,6 +414,19 @@ object AppPreference {
     private val QWERTY_CLEAR_SHIFT_ON_ROMAJI_ENGLISH_SWITCH =
         Pair("qwerty_clear_shift_on_romaji_english_switch_preference", false)
 
+    private val QWERTY_ENGLISH_CUSTOM_COLORS_ENABLE =
+        Pair("qwerty_english_custom_colors_enable_preference", false)
+    private val QWERTY_ENGLISH_BG_COLOR =
+        Pair("qwerty_english_bg_color_preference", 0xFF0D2B45.toInt())
+    private val QWERTY_ENGLISH_KEY_COLOR =
+        Pair("qwerty_english_key_color_preference", 0xFF1B3A5C.toInt())
+    private val QWERTY_ENGLISH_SPECIAL_KEY_COLOR =
+        Pair("qwerty_english_special_key_color_preference", 0xFF2E6FE4.toInt())
+    private val QWERTY_ENGLISH_KEY_TEXT_COLOR =
+        Pair("qwerty_english_key_text_color_preference", Color.WHITE)
+    private val QWERTY_ENGLISH_SPECIAL_KEY_TEXT_COLOR =
+        Pair("qwerty_english_special_key_text_color_preference", Color.WHITE)
+
     private val QWERTY_ENGLISH_DIRECT_INPUT_PREFERENCE =
         Pair("qwerty_english_direct_input_preference", false)
 
@@ -1709,6 +1722,54 @@ object AppPreference {
         )
         set(value) = preferences.edit {
             it.putBoolean(QWERTY_CLEAR_SHIFT_ON_ROMAJI_ENGLISH_SWITCH.first, value)
+        }
+
+    var qwerty_english_custom_colors_enable: Boolean
+        get() = preferences.getBoolean(
+            QWERTY_ENGLISH_CUSTOM_COLORS_ENABLE.first,
+            QWERTY_ENGLISH_CUSTOM_COLORS_ENABLE.second
+        )
+        set(value) = preferences.edit {
+            it.putBoolean(QWERTY_ENGLISH_CUSTOM_COLORS_ENABLE.first, value)
+        }
+
+    var qwerty_english_bg_color: Int
+        get() = readIntPreference(QWERTY_ENGLISH_BG_COLOR.first, QWERTY_ENGLISH_BG_COLOR.second)
+        set(value) = preferences.edit {
+            it.putInt(QWERTY_ENGLISH_BG_COLOR.first, value)
+        }
+
+    var qwerty_english_key_color: Int
+        get() = readIntPreference(QWERTY_ENGLISH_KEY_COLOR.first, QWERTY_ENGLISH_KEY_COLOR.second)
+        set(value) = preferences.edit {
+            it.putInt(QWERTY_ENGLISH_KEY_COLOR.first, value)
+        }
+
+    var qwerty_english_special_key_color: Int
+        get() = readIntPreference(
+            QWERTY_ENGLISH_SPECIAL_KEY_COLOR.first,
+            QWERTY_ENGLISH_SPECIAL_KEY_COLOR.second
+        )
+        set(value) = preferences.edit {
+            it.putInt(QWERTY_ENGLISH_SPECIAL_KEY_COLOR.first, value)
+        }
+
+    var qwerty_english_key_text_color: Int
+        get() = readIntPreference(
+            QWERTY_ENGLISH_KEY_TEXT_COLOR.first,
+            QWERTY_ENGLISH_KEY_TEXT_COLOR.second
+        )
+        set(value) = preferences.edit {
+            it.putInt(QWERTY_ENGLISH_KEY_TEXT_COLOR.first, value)
+        }
+
+    var qwerty_english_special_key_text_color: Int
+        get() = readIntPreference(
+            QWERTY_ENGLISH_SPECIAL_KEY_TEXT_COLOR.first,
+            QWERTY_ENGLISH_SPECIAL_KEY_TEXT_COLOR.second
+        )
+        set(value) = preferences.edit {
+            it.putInt(QWERTY_ENGLISH_SPECIAL_KEY_TEXT_COLOR.first, value)
         }
 
     var qwerty_english_direct_input_preference: Boolean

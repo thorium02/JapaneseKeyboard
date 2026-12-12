@@ -4,6 +4,8 @@ import android.os.Bundle
 import androidx.preference.Preference
 import androidx.preference.SeekBarPreference
 import com.kazumaproject.markdownhelperkeyboard.R
+import com.kazumaproject.markdownhelperkeyboard.setting_activity.AppPreference
+import com.kazumaproject.markdownhelperkeyboard.setting_activity.ui.keyboard_theme.showKeyboardThemeColorPicker
 import dagger.hilt.android.AndroidEntryPoint
 import java.util.Locale
 
@@ -61,7 +63,50 @@ open class QwertyPreferenceFragment : AsyncPreferenceFragment() {
             }
         }
 
+        bindEnglishColorPreference(
+            "qwerty_english_bg_color_preference",
+            { AppPreference.qwerty_english_bg_color },
+            { AppPreference.qwerty_english_bg_color = it }
+        )
+        bindEnglishColorPreference(
+            "qwerty_english_key_color_preference",
+            { AppPreference.qwerty_english_key_color },
+            { AppPreference.qwerty_english_key_color = it }
+        )
+        bindEnglishColorPreference(
+            "qwerty_english_special_key_color_preference",
+            { AppPreference.qwerty_english_special_key_color },
+            { AppPreference.qwerty_english_special_key_color = it }
+        )
+        bindEnglishColorPreference(
+            "qwerty_english_key_text_color_preference",
+            { AppPreference.qwerty_english_key_text_color },
+            { AppPreference.qwerty_english_key_text_color = it }
+        )
+        bindEnglishColorPreference(
+            "qwerty_english_special_key_text_color_preference",
+            { AppPreference.qwerty_english_special_key_text_color },
+            { AppPreference.qwerty_english_special_key_text_color = it }
+        )
+
         applyLegacySearchResultFilterIfNeeded()
+    }
+
+    private fun bindEnglishColorPreference(
+        key: String,
+        colorProvider: () -> Int,
+        onColorSelected: (Int) -> Unit
+    ) {
+        findPreference<Preference>(key)?.apply {
+            summary = String.format("#%08X", colorProvider())
+            setOnPreferenceClickListener {
+                showKeyboardThemeColorPicker(requireContext(), colorProvider()) { color ->
+                    onColorSelected(color)
+                    summary = String.format("#%08X", color)
+                }
+                true
+            }
+        }
     }
 
     companion object {

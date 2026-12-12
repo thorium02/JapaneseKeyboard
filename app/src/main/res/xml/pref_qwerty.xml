@@ -117,6 +117,37 @@
             app:summary="@string/qwerty_clear_shift_on_switch_summary" />
 
         <SwitchPreferenceCompat
+            android:key="qwerty_english_custom_colors_enable_preference"
+            android:title="@string/qwerty_english_custom_colors_title"
+            app:defaultValue="false"
+            app:summary="@string/qwerty_english_custom_colors_summary" />
+
+        <Preference
+            android:key="qwerty_english_bg_color_preference"
+            android:title="@string/qwerty_english_bg_color_title"
+            app:dependency="qwerty_english_custom_colors_enable_preference" />
+
+        <Preference
+            android:key="qwerty_english_key_color_preference"
+            android:title="@string/qwerty_english_key_color_title"
+            app:dependency="qwerty_english_custom_colors_enable_preference" />
+
+        <Preference
+            android:key="qwerty_english_special_key_color_preference"
+            android:title="@string/qwerty_english_special_key_color_title"
+            app:dependency="qwerty_english_custom_colors_enable_preference" />
+
+        <Preference
+            android:key="qwerty_english_key_text_color_preference"
+            android:title="@string/qwerty_english_key_text_color_title"
+            app:dependency="qwerty_english_custom_colors_enable_preference" />
+
+        <Preference
+            android:key="qwerty_english_special_key_text_color_preference"
+            android:title="@string/qwerty_english_special_key_text_color_title"
+            app:dependency="qwerty_english_custom_colors_enable_preference" />
+
+        <SwitchPreferenceCompat
             android:key="qwerty_switch_number_key_without_number_preference"
             android:title="@string/qwerty_switch_number_key_without_number_preference_title"
             app:defaultValue="false"

@@ -913,6 +913,13 @@
     <string name="qwerty_romaji_english_visibility_summary">Show a key (あa) to switch between Romaji input and English input</string>
     <string name="qwerty_clear_shift_on_switch_title">Clear Shift on Switch</string>
     <string name="qwerty_clear_shift_on_switch_summary">Clear Shift / Caps Lock state when switching between Romaji and English input with the あa key</string>
+    <string name="qwerty_english_custom_colors_title">Change Colors in English Input</string>
+    <string name="qwerty_english_custom_colors_summary">Use the colors below for the keyboard background, keys, and key text while typing in English. A background image, if set, takes precedence</string>
+    <string name="qwerty_english_bg_color_title">English Input Background Color</string>
+    <string name="qwerty_english_key_color_title">English Input Key Color</string>
+    <string name="qwerty_english_special_key_color_title">English Input Special Key Color</string>
+    <string name="qwerty_english_key_text_color_title">English Input Key Text Color</string>
+    <string name="qwerty_english_special_key_text_color_title">English Input Special Key Text Color</string>
     <string name="qwerty_english_direct_input_preference_title">Always use direct input in English QWERTY</string>
     <string name="qwerty_english_direct_input_preference_summary">When QWERTY is not in Romaji mode, commit typed characters directly without showing input candidates.</string>
     <string name="qwerty_glide_input_preference_title">Glide input for English QWERTY β</string>
