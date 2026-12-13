@@ -12614,6 +12614,9 @@ class IMEService : InputMethodService(), LifecycleOwner, InputConnection,
         currentQwertyRomajiModeForSession = enabled
         setQwertyRomajiModeOnActiveSurface(enabled)
         updateQwertyGlideInputModeOnActiveSurface()
+        // 英語入力時の色設定を、モードが変わる全経路で追従させる
+        // （キーボード再表示時の初期モード復帰など）
+        getActiveKeyboardSurface()?.qwertyView?.let { applyCurrentQwertyTheme(it) }
     }
 
     private fun setQwertyRomajiSwitchTextOnActiveSurface(isJapanese: Boolean) {
@@ -28779,7 +28782,6 @@ class IMEService : InputMethodService(), LifecycleOwner, InputConnection,
                                 setCurrentInputModeForSession(InputMode.ModeJapanese)
                                 setQwertyRomajiSwitchTextOnActiveSurface(true)
                             }
-                            applyCurrentQwertyTheme(qwertyView)
                             refreshBaselineInputBehaviorForCurrentKeyboard(
                                 "qwerty romaji english switch"
                             )
